@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,6 +109,12 @@
             z-index: 1000;
             display: flex;
             gap: 10px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .sticky-buttons.visible {
+            transform: translateY(0);
         }
         
         .sticky-buttons .btn {
@@ -609,7 +616,7 @@
 </head>
 <body>
     <!-- Sticky Bottom Buttons (Mobile Only) -->
-    <div class="sticky-buttons">
+    <div class="sticky-buttons" id="stickyButtons">
         <a href="tel:+919023153153" class="btn btn-call">
             <span>📞</span>
             <span>Call Now</span>
@@ -634,7 +641,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" id="heroSection">
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-content">
@@ -838,5 +845,23 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // Show/hide sticky buttons based on hero section visibility
+        window.addEventListener('scroll', function() {
+            const heroSection = document.getElementById('heroSection');
+            const stickyButtons = document.getElementById('stickyButtons');
+            const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+            const scrollPosition = window.scrollY + window.innerHeight;
+            
+            // Show sticky buttons only after scrolling past the hero section
+            if (window.scrollY > heroBottom) {
+                stickyButtons.classList.add('visible');
+            } else {
+                stickyButtons.classList.remove('visible');
+            }
+        });
+    </script>
 </body>
 </html>
+```
